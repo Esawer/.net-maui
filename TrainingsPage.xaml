@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:_177918.Models"
              x:Class="_177918.TrainingsPage"
              Title="Treningi"
              Shell.NavBarIsVisible="False">
@@ -18,88 +19,27 @@
             </FlexLayout>
         </Border>
 
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="8" Spacing="8">
-
-                <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-
-                        <VerticalStackLayout Grid.Column="0" Spacing="4">
-                            <Label Text="18.10.2026"
-                           Style="{StaticResource SubHeadline}"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                            <Label Text="Trening Pull"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                        </VerticalStackLayout>
-
-                        <Label Grid.Column="1"
-                       Text="45 min"
-                       FontSize="12"
-                       VerticalOptions="Center"
-                       HorizontalOptions="End"
-                       HorizontalTextAlignment="End"
-                       TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
-
-                    </Grid>
-                </Border>
-
-                <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-
-                        <VerticalStackLayout Grid.Column="0" Spacing="4">
-                            <Label Text="12.10.2026"
-                           Style="{StaticResource SubHeadline}"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                            <Label Text="Trening Pull"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                        </VerticalStackLayout>
-
-                        <Label Grid.Column="1"
-                       Text="90 min"
-                       FontSize="12"
-                       VerticalOptions="Center"
-                       HorizontalOptions="End"
-                       HorizontalTextAlignment="End"
-                       TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
-
-                    </Grid>
-                </Border>
-
-
-                <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-
-                        <VerticalStackLayout Grid.Column="0" Spacing="4">
-                            <Label Text="4.09.2026"
-                           Style="{StaticResource SubHeadline}"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                            <Label Text="Trening Push"
-                           HorizontalOptions="Start"
-                           HorizontalTextAlignment="Start" />
-                        </VerticalStackLayout>
-
-                        <Label Grid.Column="1"
-                       Text="450 min"
-                       FontSize="12"
-                       VerticalOptions="Center"
-                       HorizontalOptions="End"
-                       HorizontalTextAlignment="End"
-                       TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
-
-                    </Grid>
-                </Border>
-
-            </VerticalStackLayout>
-        </ScrollView>
-
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding All}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnTrainingClicked"
+                        EmptyView="Brak treningów — dodaj pierwszy">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Training">
+                    <Border Style="{StaticResource Card}" Stroke="Transparent" Margin="4" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding TrainingName}" FontSize="15" FontAttributes="Bold" HorizontalOptions="Start" />
+                                <Label Text="{Binding Date, StringFormat='{0:d MMMM yyyy}'}" FontSize="12" HorizontalOptions="Start"
+                                       TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Duration, StringFormat='{0:mm\:ss}'}" FontSize="12"
+                                   VerticalOptions="Center" HorizontalOptions="End"
+                                   TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
     </Grid>
-            
-
-    
-    
 </ContentPage>

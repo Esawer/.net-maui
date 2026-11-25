@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:_177918.Models"
              x:Class="_177918.StatsPage"
              Shell.NavBarIsVisible="False">
 
@@ -20,6 +21,7 @@
         <ScrollView Grid.Row="1">
             <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*" Padding="8" RowSpacing="8" ColumnSpacing="8">
 
+                <!-- Important stat: accent border + thick stroke as non-color emphasis. -->
                 <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Stroke="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" StrokeThickness="2" Padding="16">
                     <VerticalStackLayout Spacing="4">
                         <Image Source="calendar.png" WidthRequest="28" HeightRequest="28" HorizontalOptions="Start">
@@ -28,7 +30,7 @@
                             </Image.Behaviors>
                         </Image>
                         <Label Text="4" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
-                        <Label Text="Treningi w tym miesiącu" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Label Text="Treningi w tym tygodniu" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -44,14 +46,14 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Stroke="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}" StrokeThickness="2" Padding="16">
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
                     <VerticalStackLayout Spacing="4">
                         <Image Source="fire.png" WidthRequest="28" HeightRequest="28" HorizontalOptions="Start">
                             <Image.Behaviors>
-                                <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}" />
+                                <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
                             </Image.Behaviors>
                         </Image>
-                        <Label Text="1 8409 kcal" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
+                        <Label Text="1 840 kcal" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
                         <Label Text="Spalone kalorie" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
                     </VerticalStackLayout>
                 </Border>
@@ -87,8 +89,8 @@
                                 <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Success}, Dark={StaticResource SuccessDark}}" />
                             </Image.Behaviors>
                         </Image>
-                        <Label Text="12000 kg" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
-                        <Label Text="Podniosłeś w Sumie" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Label Text="12" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}" />
+                        <Label Text="Rekordy osobiste" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
                     </VerticalStackLayout>
                 </Border>
 

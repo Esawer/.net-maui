@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:_177918.Models"
+             x:Class="_177918.TrainingDetailsPage"
+             x:DataType="models:Training"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Style="{StaticResource Navbar}">
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween">
+                <Label Text="Szczegóły treningu" TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark={StaticResource PrimaryLightText}}" Style="{StaticResource SubHeadline}" VerticalOptions="Center" />
+                <ImageButton Source="x.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnBackClicked">
+                    <ImageButton.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
+                    </ImageButton.Behaviors>
+                </ImageButton>
+            </FlexLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="8" Spacing="8">
+                <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding TrainingName}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Start" />
+                        <Label Text="{Binding Date, StringFormat='{0:d MMMM yyyy}'}" HorizontalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Label Text="{Binding Duration, StringFormat='Czas: {0:mm\:ss}'}" HorizontalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Label Text="{Binding AdditionalText}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- BindableLayout, not a nested CollectionView: two scrollable lists inside one ScrollView block each other. -->
+                <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Exercises}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Exercise">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <Label Grid.Column="0" Text="{Binding Number, StringFormat='{0}.'}" FontSize="13"
+                                           TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                    <Label Grid.Column="1" Text="{Binding ExerciseName}" FontSize="14" HorizontalOptions="Start" />
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="{Binding Series, StringFormat='{0}×'}" FontSize="12" />
+                                        <Label Text="{Binding Reps}" FontSize="12" />
+                                        <Label Text="{Binding Weight, StringFormat='· {0} kg'}" FontSize="12"
+                                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
