@@ -11,6 +11,12 @@ namespace _177918.Models
         public string TrainingName { get; set; } = "Nowy Trening";
         public string AdditionalText { get; set; } = "";
         public TimeSpan Duration { get; set; }
+
+        public string DurationText =>
+            Duration.TotalHours >= 1
+                ? Duration.ToString(@"h\:mm\:ss")
+                : $"{(int)Duration.TotalMinutes} min";
+
         public ObservableCollection<Exercise> Exercises { get; } = new();
     }
 }

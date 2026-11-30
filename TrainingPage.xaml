@@ -11,17 +11,15 @@
         <Border Grid.Row="0" Style="{StaticResource Navbar}">
             <FlexLayout Direction="Row" JustifyContent="SpaceBetween">
                 <VerticalStackLayout VerticalOptions="Center" Spacing="2">
-                    <Label Text="Nowy trening" TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark={StaticResource PrimaryLightText}}" Style="{StaticResource SubHeadline}" HorizontalOptions="Start" />
-                    <!-- Ticking session timer; updated from code-behind, hence the x:Name. -->
-                    <Label x:Name="TimerLabel" Text="00:00" FontSize="13" HorizontalOptions="Start"
-                           TextColor="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
-                </VerticalStackLayout>
-                <Border Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
-                    <Entry x:Name="TrainingNameEntry"
+                    <Border Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                        <Entry x:Name="TrainingNameEntry"
                        Placeholder="Nazwa treningu"
                        Text="{Binding TrainingName}"
                        VerticalOptions="Center" />
-                </Border>
+                    </Border>
+                    <Label x:Name="TimerLabel" Text="00:00" FontSize="13" HorizontalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+                </VerticalStackLayout>
                 <ImageButton Source="x.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnProfileClicked">
                     <ImageButton.Behaviors>
                         <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
