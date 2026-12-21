@@ -6,6 +6,7 @@ namespace _177918;
 
 public partial class TrainingPage : ContentPage
 {
+    private bool _saved;
     private readonly Training _training = new() { Date = DateTime.Now };
 
     private readonly Stopwatch _stopwatch = new();
@@ -44,6 +45,11 @@ public partial class TrainingPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
+    private async void OnSaveClicked(object? sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+
     private async void OnAddExerciseClicked(object? sender, EventArgs args)
     {
         var name = NameEntry.Text?.Trim() ?? string.Empty;
@@ -64,7 +70,6 @@ public partial class TrainingPage : ContentPage
 
         _training.Exercises.Add(new Exercise
         {
-            Number = _training.Exercises.Count + 1,
             ExerciseName = name,
             Series = series,
             Reps = reps,
@@ -80,12 +85,16 @@ public partial class TrainingPage : ContentPage
 
     private async void OnFinishTrainingClicked(object? sender, EventArgs args)
     {
+        if (_saved) return;
+
         _training.TrainingName = string.IsNullOrWhiteSpace(_training.TrainingName)
         ? $"Trening {_training.Date:d.MM}"
         : _training.TrainingName;
 
         _training.Duration = _stopwatch.Elapsed;
+        TrainingStore.Save(_training);
         TrainingStore.All.Add(_training);
+        _saved = true;
         await Shell.Current.GoToAsync("..");
     }
 

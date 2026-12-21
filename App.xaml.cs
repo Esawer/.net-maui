@@ -8,6 +8,7 @@ namespace _177918
         {
             InitializeComponent();
             UserAppTheme = AppTheme.Dark;
+            TrainingStore.Load();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

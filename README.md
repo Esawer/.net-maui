@@ -20,7 +20,6 @@ Trening reprezentuje klasa `Training`, a pojedyncze ćwiczenie klasa `Exercise` 
 |---|---|---|
 |Date|DateTime|data treningu|
 |TrainingName|string|nazwa treningu, np. „Push”|
-|AdditionalText|string|dodatkowy opis|
 |Duration|TimeSpan|czas trwania treningu|
 |Exercises|ObservableCollection&lt;Exercise&gt;|ćwiczenia wykonane w treningu|
 

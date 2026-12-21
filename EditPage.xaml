@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:_177918.Models"
+             x:Class="_177918.EditPage"
+             Title="EditPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Column="0" Style="{StaticResource Navbar}">
+            <FlexLayout Direction="Row" JustifyContent="SpaceBetween">
+
+                <VerticalStackLayout Spacing="2">
+                    <Border Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                        <Entry x:Name="TrainingNameEntry"
+                                Placeholder="Nazwa treningu"
+                                Text="{Binding TrainingName}" />
+                    </Border>
+                    
+                                    <Entry x:Name="TrainingTimeEntry"
+                                Placeholder="Czas treningu"
+                                Text="{Binding TrainingTime}" />
+                    
+                </VerticalStackLayout>
+
+                <ImageButton Source="x.png" Aspect="AspectFit" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnBack_Clicked">
+                    <ImageButton.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
+                    </ImageButton.Behaviors>
+                </ImageButton>
+
+            </FlexLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="8" Spacing="8" BindableLayout.ItemsSource="{Binding Exercises}">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Exercise">
+                        <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto, Auto" ColumnSpacing="12">
+                                <Entry Placeholder="Nazwa ćwiczenia" Text="{Binding ExerciseName}" Keyboard="Text" MaxLength="40" TextChanged="ClearErrors" 
+                                       Grid.Column="0" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Start"/>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                    <Entry Placeholder="Seria" Text="{Binding Series}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                                    <Entry Placeholder="Powtórzenia" Text="{Binding Reps}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                                    <Entry Placeholder="Ciężar" Text="{Binding Weight}" Keyboard="Numeric" MaxLength="5" TextChanged="ClearErrors" />
+                                </HorizontalStackLayout>
+                                <ImageButton Source="x.png" Grid.Column="2" HorizontalOptions="End" Aspect="AspectFit" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="DeleteExercise_Clicked">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2" Padding="8">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Usuń Trening" Clicked="DeleteTraining_Clicked"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource PrimaryLightText}, Dark={StaticResource PrimaryDarkText}}" />
+
+
+                <Button Grid.Column="1" Text="Zapisz zmiany" Clicked="SaveChanges_Clicked"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource PrimaryLightText}, Dark={StaticResource PrimaryDarkText}}" />
+            </Grid>
+        </Border>
+    </Grid>
+    
+    
+</ContentPage>
