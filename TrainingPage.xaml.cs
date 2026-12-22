@@ -17,6 +17,7 @@ public partial class TrainingPage : ContentPage
 	{
 		InitializeComponent();
         BindingContext = _training;
+        CheckCameraPermissions();
     }
 
     protected override void OnAppearing()
@@ -40,9 +41,65 @@ public partial class TrainingPage : ContentPage
         _stopwatch.Stop();
     }
 
+    private async Task CheckCameraPermissions()
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+
+        if (!MediaPicker.Default.IsCaptureSupported && status == PermissionStatus.Denied)
+        {
+            TakePhotoButton.IsVisible = false;
+            TakePhotoButton.IsEnabled = false;
+        }
+        else
+        {
+            TakePhotoButton.IsVisible = true;
+            TakePhotoButton.IsEnabled = true;
+        }
+    }
+
     private async void OnProfileClicked(object? sender, EventArgs args)
     {
         await Shell.Current.GoToAsync("..");
+    }
+    private async void OnTakePhotoClicked(object? sender, EventArgs args)
+    {
+        await SavePhotoAsync(await MediaPicker.Default.CapturePhotoAsync());
+    }
+
+    private async void OnGetPhotoClicked(object? sender, EventArgs args)
+    {
+        await SavePhotoAsync(await MediaPicker.Default.PickPhotoAsync());
+    }
+
+    private async Task SavePhotoAsync(FileResult? photo)
+    {
+        if (photo is null) return;
+
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(photo.FileName)}";
+        var target = Path.Combine(FileSystem.AppDataDirectory, fileName);
+
+        using (var src = await photo.OpenReadAsync())
+        using (var dst = File.Create(target))
+        {
+            await src.CopyToAsync(dst);
+        }
+
+        _training.ImagePath = fileName;
+        PhotoImage.Source = ImageSource.FromFile(target);
+    }
+
+    private void OnExerciseDivClicked(object? sender, EventArgs args)
+    {
+        ExercisesList.IsVisible = true;
+        AddExerciseCard.IsVisible = true;
+        PhotoDiv.IsVisible = false;
+    }
+
+    private void OnPhotoDivClicked(object? sender, EventArgs args)
+    {
+        ExercisesList.IsVisible = false;
+        AddExerciseCard.IsVisible = false;
+        PhotoDiv.IsVisible = true;
     }
 
     private async void OnAddExerciseClicked(object? sender, EventArgs args)

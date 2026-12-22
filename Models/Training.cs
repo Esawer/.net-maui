@@ -14,11 +14,16 @@ namespace _177918.Models
         public DateTime Date { get; set; }
         public string TrainingName { get; set; } = "Nowy Trening";
         public TimeSpan Duration { get; set; }
+        public string? ImagePath { get; set; }
 
         public string DurationText =>
             Duration.TotalHours >= 1
                 ? Duration.ToString(@"h\:mm\:ss")
                 : $"{(int)Duration.TotalMinutes} min";
+
+        [Ignore]
+        public string? ImageFullPath => 
+            string.IsNullOrEmpty(ImagePath) ? null : Path.Combine(FileSystem.AppDataDirectory, ImagePath);
 
         [Ignore]
         public ObservableCollection<Exercise> Exercises { get; } = new();
@@ -29,6 +34,7 @@ namespace _177918.Models
             Date = Date,
             TrainingName = TrainingName,
             Duration = Duration,
+            ImagePath = ImagePath,
         };
     }
 
