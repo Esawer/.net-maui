@@ -53,15 +53,35 @@ public partial class TrainingPage : ContentPage
         var weightReady = int.TryParse(WeightEntry.Text, out var weight) && weight  > -1;
 
 
-        SetError(NameFrame, NameError, name.Length is 0 or > 40 ? "Podaj nazwę ćwiczenia (1-40 znaków)" : null);
-        SetError(SerieFrame, SerieError, seriesReady ? null : "Podaj poprawną liczbę serii");
-        SetError(RepsFrame, RepsError, repsReady ? null : "Podaj poprawną liczbę powtórzeń");
-        SetError(WeightFrame, WeightError, weightReady ? null : "Podaj poprawną wagę");
-
-        if (name.Length is 0 || !seriesReady || !repsReady || !weightReady)
+        if (name.Length is 0 || name.Length > 40)
         {
-            return;
+            NameFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            NameError.Text = "Podaj nazwę ćwiczenia (1-40 znaków)";
+            NameError.IsVisible = true;
         }
+
+        if (!seriesReady)
+        {
+            SerieFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            SerieError.Text = "Podaj liczbę serii";
+            SerieError.IsVisible = true;
+        }
+
+        if (!repsReady)
+        {
+            RepsFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            RepsError.Text = "Podaj liczbę powtórzeń";
+            RepsError.IsVisible = true;
+        }
+
+        if (!weightReady)
+        {
+            WeightFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            WeightError.Text = "Podaj ciężar";
+            WeightError.IsVisible = true;
+        }
+
+        if (name.Length is 0 || !seriesReady || !repsReady || !weightReady) return;
 
         _training.Exercises.Add(new Exercise
         {
@@ -95,19 +115,99 @@ public partial class TrainingPage : ContentPage
 
     private void ClearErrors(object? sender, TextChangedEventArgs args)
     {
-        SetError(NameFrame, NameError, null);
-        SetError(SerieFrame, SerieError, null);
-        SetError(RepsFrame, RepsError, null);
-        SetError(WeightFrame, WeightError, null);
+        NameError.IsVisible = false;
+        SerieError.IsVisible = false;
+        RepsError.IsVisible = false;
+        WeightError.IsVisible = false;
+        NameFrame.Stroke = Colors.Transparent;
+        SerieFrame.Stroke = Colors.Transparent;
+        RepsFrame.Stroke = Colors.Transparent;
+        WeightFrame.Stroke = Colors.Transparent;
     }
 
-    private static void SetError(Border frame, Label error, string? message)
+    private void ClearRowErrors(object? sender, TextChangedEventArgs args)
     {
-        error.Text = message ?? string.Empty;
-        error.IsVisible = message is not null;
-        frame.Stroke = message is null
-            ? Colors.Transparent
-            : (Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
-        frame.StrokeThickness = message is null ? 1 : 2;
+        if (sender is not Entry entry || entry.Parent is not Border frame) return;
+        if (frame.Parent is not VerticalStackLayout cell) return;
+
+        var label = cell.Children.OfType<Label>().FirstOrDefault();
+        if (label is not null) label.IsVisible = false;
+        frame.Stroke = Colors.Transparent;
+    }
+
+    private void DeleteExercise_Clicked(object sender, EventArgs e)
+    {
+        if (_training == null || _saved) return;
+        if (sender is not ImageButton button || button.BindingContext is not Exercise exercise) return;
+
+        _training.Exercises.Remove(exercise);
+    }
+
+    private void UpdateExercise_Clicked(object sender, EventArgs e)
+    {
+        if (_training == null || _saved) return;
+        if (sender is not ImageButton button || button.BindingContext is not Exercise exercise) return;
+        if (button.Parent is not Grid row) return;
+        if (row.Parent is not Border card) return;
+
+        var nameError = card.FindByName<Label>("NameExerciseError");
+        var seriesError = card.FindByName<Label>("SeriesExerciseError");
+        var repsError = card.FindByName<Label>("RepsExerciseError");
+        var weightError = card.FindByName<Label>("WeightExerciseError");
+        var nameFrame = card.FindByName<Border>("NameExerciseFrame");
+        var seriesFrame = card.FindByName<Border>("SeriesExerciseFrame");
+        var repsFrame = card.FindByName<Border>("RepsExerciseFrame");
+        var weightFrame = card.FindByName<Border>("WeightExerciseFrame");
+
+        var name = card.FindByName<Entry>("NameExerciseEntry")?.Text?.Trim() ?? string.Empty;
+        var seriesReady = int.TryParse(card.FindByName<Entry>("SeriesExerciseEntry")?.Text?.Trim(), out int parsedSeries) && parsedSeries > 0;
+        var repsReady = int.TryParse(card.FindByName<Entry>("RepsExerciseEntry")?.Text?.Trim(), out int parsedReps) && parsedReps > 0;
+        var weightReady = int.TryParse(card.FindByName<Entry>("WeightExerciseEntry")?.Text?.Trim(), out int parsedWeight) && parsedWeight > -1;
+
+        nameError.IsVisible = false; nameFrame.Stroke = Colors.Transparent;
+        seriesError.IsVisible = false; seriesFrame.Stroke = Colors.Transparent;
+        repsError.IsVisible = false; repsFrame.Stroke = Colors.Transparent;
+        weightError.IsVisible = false; weightFrame.Stroke = Colors.Transparent;
+
+
+        if (name.Length is 0 || name.Length > 40)
+        {
+            nameFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            nameError.Text = "Podaj nazwę ćwiczenia (1-40 znaków)";
+            nameError.IsVisible = true;
+        }
+
+        if (!seriesReady)
+        {
+            seriesFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            seriesError.Text = "Podaj liczbę serii";
+            seriesError.IsVisible = true;
+        }
+
+        if (!repsReady)
+        {
+            repsFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            repsError.Text = "Podaj liczbę powtórzeń";
+            repsError.IsVisible = true;
+        }
+
+        if (!weightReady)
+        {
+            weightFrame.Stroke = Application.Current?.Resources["Danger"] as Color ?? Colors.Red;
+            weightError.Text = "Podaj ciężar";
+            weightError.IsVisible = true;
+        }
+
+        if (name.Length is 0 || !seriesReady || !repsReady || !weightReady)
+        {
+            return;
+        }
+        exercise.ExerciseName = name;
+        exercise.Series = parsedSeries;
+        exercise.Reps = parsedReps;
+        exercise.Weight = parsedWeight;
+
+        var index = _training.Exercises.IndexOf(exercise);
+        if (index >= 0) _training.Exercises[index] = exercise;
     }
 }

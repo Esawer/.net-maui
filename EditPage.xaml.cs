@@ -108,6 +108,7 @@ public partial class EditPage : ContentPage
         }
 
         if (_training == null || _original == null || _saved) return;
+        
         _training.Exercises.Add(new Exercise
         {
             ExerciseName = name,
