@@ -7,7 +7,7 @@
              Title="EditPage"
              Shell.NavBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto, *, Auto">
+    <Grid RowDefinitions="Auto, *, Auto, Auto">
         <Border Grid.Column="0" Style="{StaticResource Navbar}">
             <FlexLayout Direction="Row" JustifyContent="SpaceBetween">
 
@@ -39,15 +39,52 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Exercise">
                         <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="12">
-                            <Grid ColumnDefinitions="*,Auto, Auto" ColumnSpacing="12">
-                                <Entry Placeholder="Nazwa ćwiczenia" Text="{Binding ExerciseName}" Keyboard="Text" MaxLength="40" TextChanged="ClearErrors" 
+                            <Grid ColumnDefinitions="*,Auto, Auto, Auto" ColumnSpacing="12">
+                                <VerticalStackLayout>
+                                    <Label Text="Nazwa" FontSize="10"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                    <Border x:Name="NameExerciseFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                        <Entry x:Name="NameExerciseEntry" Placeholder="Nazwa ćwiczenia" Text="{Binding ExerciseName}" Keyboard="Text" MaxLength="40" TextChanged="ClearErrors" 
                                        Grid.Column="0" FontSize="15" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Start"/>
-                                <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
-                                    <Entry Placeholder="Seria" Text="{Binding Series}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
-                                    <Entry Placeholder="Powtórzenia" Text="{Binding Reps}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
-                                    <Entry Placeholder="Ciężar" Text="{Binding Weight}" Keyboard="Numeric" MaxLength="5" TextChanged="ClearErrors" />
+                                    </Border>
+                                    <Label x:Name="NameExerciseError"  IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="12" VerticalOptions="Center">
+                                    <VerticalStackLayout>
+                                        <Label Text="Seria" FontSize="10"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                        <Border x:Name="SeriesExerciseFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                            <Entry x:Name="SeriesExerciseEntry" Placeholder="Seria" Text="{Binding Series}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                                        </Border>
+                                        <Label x:Name="SeriesExerciseError"  IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout>
+                                        <Label Text="Powtórzenia" FontSize="10"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                        <Border x:Name="RepsExerciseFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                            <Entry x:Name="RepsExerciseEntry" Placeholder="Powtórzenia" Text="{Binding Reps}" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                                        </Border>
+                                        <Label x:Name="RepsExerciseError"  IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout>
+                                        <Label Text="Ciężar" FontSize="10"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                                        <Border x:Name="WeightExerciseFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                                            <Entry x:Name="WeightExerciseEntry" Placeholder="Ciężar" Text="{Binding Weight}" Keyboard="Numeric" MaxLength="5" TextChanged="ClearErrors" />
+                                        </Border>
+                                        <Label x:Name="WeightExerciseError"  IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                                    </VerticalStackLayout>
                                 </HorizontalStackLayout>
-                                <ImageButton Source="x.png" Grid.Column="2" HorizontalOptions="End" Aspect="AspectFit" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="DeleteExercise_Clicked">
+
+                                <ImageButton Source="check.png" Grid.Column="2" HorizontalOptions="End" Aspect="AspectFit" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="UpdateExercise_Clicked">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+
+                                <ImageButton Source="x.png" Grid.Column="3" HorizontalOptions="End" Aspect="AspectFit" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="DeleteExercise_Clicked">
                                     <ImageButton.Behaviors>
                                         <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
                                     </ImageButton.Behaviors>
@@ -61,6 +98,55 @@
         </ScrollView>
 
         <Border Grid.Row="2" Padding="8">
+            <VerticalStackLayout>
+                <VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*, *,*,*,Auto" ColumnSpacing="8">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Nazwa" FontSize="11" 
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Border x:Name="NameFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                            <Entry x:Name="NameEntry" Placeholder="np. Podciąganie" MaxLength="40" TextChanged="ClearErrors" />
+                        </Border>
+                        <Label x:Name="NameError" IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Serie" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Border x:Name="SerieFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                            <Entry x:Name="SerieEntry" Placeholder="0" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                        </Border>
+                        <Label x:Name="SerieError" IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="4">
+                        <Label Text="Powtórzenia" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Border x:Name="RepsFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                            <Entry x:Name="RepsEntry" Placeholder="0" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                        </Border>
+                        <Label x:Name="RepsError" IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="3" Spacing="4">
+                        <Label Text="Ciężar" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
+                        <Border x:Name="WeightFrame" Stroke="Transparent" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+                            <Entry x:Name="WeightEntry" Placeholder="0" Keyboard="Numeric" MaxLength="3" TextChanged="ClearErrors" />
+                        </Border>
+                        <Label x:Name="WeightError" IsVisible="False" TextColor="{AppThemeBinding Light={StaticResource Danger}, Dark={StaticResource DangerDark}}"></Label>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="4" Text="+" BorderColor="Gray" BorderWidth="1" WidthRequest="48" VerticalOptions="Center" Clicked="OnAddExerciseClicked" />
+                </Grid> 
+            </VerticalStackLayout>
+            
+        </Border>
+
+        <Border Grid.Row="3" Padding="8">
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <Button Grid.Column="0" Text="Usuń Trening" Clicked="DeleteTraining_Clicked"
                     BackgroundColor="{AppThemeBinding Light={StaticResource DangerLight}, Dark={StaticResource DangerDark}}"

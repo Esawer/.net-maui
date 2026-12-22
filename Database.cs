@@ -81,6 +81,17 @@ public sealed class Database
         });
     }
 
+    public void UpdateExercise(Exercise exercise)
+    {
+        var connection = Connection;
+        connection.CreateTable<Training>();
+        connection.CreateTable<Exercise>();
+        connection.RunInTransaction(() =>
+        {
+            connection.Update(exercise);
+        });
+    }
+
     public void Delete(Training training)
     {
         var connection = Connection;

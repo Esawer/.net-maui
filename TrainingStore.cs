@@ -24,6 +24,10 @@ public static class TrainingStore
 
     public static void Save(Training training) => _database.Save(training);
     public static void Update(Training training) => _database.Update(training);
-    public static void Delete(Training training) => _database.Delete(training);
+    public static void Delete(Training training)
+    {
+        _database.Delete(training);
+        All.Remove(training);
+    }
     public static void DeleteExercise(Exercise exercise) => _database.DeleteExercise(exercise);
 }

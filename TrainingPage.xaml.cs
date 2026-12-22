@@ -45,11 +45,6 @@ public partial class TrainingPage : ContentPage
         await Shell.Current.GoToAsync("..");
     }
 
-    private async void OnSaveClicked(object? sender, EventArgs args)
-    {
-        await Shell.Current.GoToAsync("..");
-    }
-
     private async void OnAddExerciseClicked(object? sender, EventArgs args)
     {
         var name = NameEntry.Text?.Trim() ?? string.Empty;
