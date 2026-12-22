@@ -17,7 +17,7 @@ public partial class TrainingPage : ContentPage
 	{
 		InitializeComponent();
         BindingContext = _training;
-        CheckCameraPermissions();
+        _ = CheckCameraPermissions();
     }
 
     protected override void OnAppearing()

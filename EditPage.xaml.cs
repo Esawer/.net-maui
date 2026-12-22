@@ -25,23 +25,101 @@ public partial class EditPage : ContentPage
 
             BindingContext = _training;
             TrainingTimeEntry.Text = _training.Duration.ToString(@"h\:mm\:ss");
+
+            if(!string.IsNullOrEmpty(_training.ImagePath))
+            {
+                PhotoImage.Source = ImageSource.FromFile(Path.Combine(FileSystem.AppDataDirectory, _training.ImagePath));
+            }
         }
     }
 
     public EditPage()
     {
         InitializeComponent();
+        _ = CheckCameraPermissions();
+    }
+
+    private async Task CheckCameraPermissions()
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+
+        if (!MediaPicker.Default.IsCaptureSupported && status == PermissionStatus.Denied)
+        {
+            TakePhotoButton.IsVisible = false;
+            TakePhotoButton.IsEnabled = false;
+        }
+        else
+        {
+            TakePhotoButton.IsVisible = true;
+            TakePhotoButton.IsEnabled = true;
+        }
+    }
+
+    private async void OnTakePhotoClicked(object? sender, EventArgs args)
+    {
+        await SavePhotoAsync(await MediaPicker.Default.CapturePhotoAsync());
+    }
+
+    private async void OnGetPhotoClicked(object? sender, EventArgs args)
+    {
+        await SavePhotoAsync(await MediaPicker.Default.PickPhotoAsync());
+    }
+
+    private async Task SavePhotoAsync(FileResult? photo)
+    {
+        if (photo is null || _training is null) return;
+
+        var oldName = _training.ImagePath;
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(photo.FileName)}";
+        var target = Path.Combine(FileSystem.AppDataDirectory, fileName);
+
+        using (var src = await photo.OpenReadAsync())
+        using (var dst = File.Create(target))
+        {
+            await src.CopyToAsync(dst);
+        }
+
+        if(!string.IsNullOrEmpty(oldName) && oldName != _training?.ImagePath)
+            File.Delete(Path.Combine(FileSystem.AppDataDirectory, oldName));
+
+        _training.ImagePath = fileName;
+        PhotoImage.Source = ImageSource.FromFile(target);
+    }
+
+    private void OnDeletePhotoClicked(object? sender, EventArgs args)
+    {
+        if (_training is null) return;
+
+        _training.ImagePath = null;
+        PhotoImage.Source = null;
+    }
+
+    private void OnExerciseDivClicked(object? sender, EventArgs args)
+    {
+        ExercisesList.IsVisible = true;
+       AddExerciseCard.IsVisible = true;
+        PhotoDiv.IsVisible = false;
+    }
+
+    private void OnPhotoDivClicked(object? sender, EventArgs args)
+    {
+        ExercisesList.IsVisible = false;
+        AddExerciseCard.IsVisible = false;
+        PhotoDiv.IsVisible = true;
     }
 
     private async void SaveChanges_Clicked(object sender, EventArgs e)
     {
-        if (_training == null || _saved) return;
+        if (_training == null || _original == null || _saved) return;
+        var oldName = _original.ImagePath;
+
 
         TrainingStore.Update(_training);
 
         _original!.TrainingName = _training.TrainingName;
         _original.Duration = _training.Duration;
         _original.Date = _training.Date;
+        _original.ImagePath = _training.ImagePath;
 
         _original.Exercises.Clear();
         foreach (var exercise in _training.Exercises)
@@ -54,7 +132,10 @@ public partial class EditPage : ContentPage
             _original.Duration = duration;
         }
 
-        var index = TrainingStore.All.IndexOf(_training);
+        if (oldName != _training.ImagePath && !string.IsNullOrEmpty(oldName))
+            File.Delete(Path.Combine(FileSystem.AppDataDirectory, oldName));
+
+        var index = TrainingStore.All.IndexOf(_original);
         if (index >= 0)
             TrainingStore.All[index] = _training;
 
