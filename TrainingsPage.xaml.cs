@@ -1,24 +1,19 @@
-using System.Collections.ObjectModel;
 using _177918.Models;
+using _177918.ViewModles;
+using System.Collections.ObjectModel;
 namespace _177918;
 
 public partial class TrainingsPage : ContentPage
 {
 	private bool _allExpanded;
+    private readonly TrainingsPageViewModel _vm = new();
 
 	public TrainingsPage()
 	{
 		InitializeComponent();
-        BindingContext = this;
+        BindingContext = _vm;
     }
     
-    public ObservableCollection<Training> All => TrainingStore.All;
-
-    private async void OnProfileClicked(object? sender, EventArgs args)
-    {
-        await Shell.Current.GoToAsync("..");
-    }
-
     private async void OnTrainingClicked(object? sender, SelectionChangedEventArgs args)
     {
 
@@ -27,8 +22,7 @@ public partial class TrainingsPage : ContentPage
             return;
         }
 
-        await Shell.Current.GoToAsync(nameof(TrainingDetailsPage),
-            new ShellNavigationQueryParameters { ["Training"] = selected });
+        await _vm.GoToTraining(selected);
 
         ((CollectionView)sender!).SelectedItem = null;
 
