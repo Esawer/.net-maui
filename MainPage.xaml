@@ -12,7 +12,7 @@
                 <Label Text="Dziennik Treningów" TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark={StaticResource PrimaryLightText}}" Style="{StaticResource SubHeadline}" VerticalOptions="Center">
                     
                 </Label> 
-                <ImageButton Source="person.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnProfileClicked">
+                <ImageButton Source="person.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Command="{Binding GoToInfoCommand}">
                     <ImageButton.Behaviors>
                         <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
                     </ImageButton.Behaviors>
@@ -74,7 +74,7 @@
             </FlexLayout>
         </Grid>
 
-        <ImageButton Grid.Row="2" Source="plus.png" WidthRequest="72" HeightRequest="72" Padding="12" Margin="16" BorderColor="Transparent" HorizontalOptions="Center" CornerRadius="36" BackgroundColor="{StaticResource AccentLight}" Clicked="StartTrainingClicked">
+        <ImageButton Grid.Row="2" Source="plus.png" WidthRequest="72" HeightRequest="72" Padding="12" Margin="16" BorderColor="Transparent" HorizontalOptions="Center" CornerRadius="36" BackgroundColor="{StaticResource AccentLight}" Command="{Binding GoToTrainingCommand}">
             <ImageButton.Behaviors>
                 <toolkit:IconTintColorBehavior TintColor="{StaticResource PrimaryLightText}" />
             </ImageButton.Behaviors>
