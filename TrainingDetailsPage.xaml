@@ -2,16 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:models="clr-namespace:_177918.Models"
+             xmlns:vm="clr-namespace:_177918.ViewModles"
              x:Class="_177918.TrainingDetailsPage"
-             x:DataType="models:Training"
+             xmlns:models="clr-namespace:_177918.Models"
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, *">
         <Border Grid.Row="0" Style="{StaticResource Navbar}">
             <FlexLayout Direction="Row" JustifyContent="SpaceBetween">
                 <Label Text="Szczegóły treningu" TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark={StaticResource PrimaryLightText}}" Style="{StaticResource SubHeadline}" VerticalOptions="Center" />
-                <ImageButton Source="x.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnBackClicked">
+                <ImageButton Source="x.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Command="{Binding GoBackCommand}">
                     <ImageButton.Behaviors>
                         <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
                     </ImageButton.Behaviors>
@@ -26,13 +26,13 @@
                 <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                         <VerticalStackLayout Grid.Column="0" Spacing="8">
-                            <Label Text="{Binding TrainingName}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Start" />
-                            <Label Text="{Binding Date, StringFormat='{0:d MMMM yyyy}'}" HorizontalOptions="Start"
+                            <Label Text="{Binding Training.TrainingName}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Start" />
+                            <Label Text="{Binding Training.Date, StringFormat='{0:d MMMM yyyy}'}" HorizontalOptions="Start"
                                TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
-                            <Label Text="{Binding DurationText, StringFormat='Czas: {0}'}" HorizontalOptions="Start"
+                            <Label Text="{Binding Training.DurationText, StringFormat='Czas: {0}'}" HorizontalOptions="Start"
                                TextColor="{AppThemeBinding Light={StaticResource SecondaryLightText}, Dark={StaticResource SecondaryDarkText}}" />
                         </VerticalStackLayout>
-                        <ImageButton Grid.Column="1" Source="pen.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Clicked="OnEditClicked">
+                        <ImageButton Grid.Column="1" Source="pen.png" Aspect="AspectFit" HorizontalOptions="Center" WidthRequest="44" HeightRequest="44" BackgroundColor="Transparent" BorderColor="Transparent" Command="{Binding GoToEditPageCommand}" CommandParameter="{Binding Training}">
                             <ImageButton.Behaviors>
                                 <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource SecondaryDarkText}, Dark={StaticResource SecondaryDarkText}}"/>
                             </ImageButton.Behaviors>
@@ -41,7 +41,7 @@
                 </Border>
 
                 <Border Style="{StaticResource Card}" Stroke="Transparent" Padding="16">
-                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Exercises}">
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Training.Exercises}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Exercise">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
