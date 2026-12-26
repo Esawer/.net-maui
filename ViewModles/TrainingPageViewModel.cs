@@ -20,10 +20,10 @@ public partial class TrainingPageViewModel : ObservableObject
     [ObservableProperty] private string _newExerciseSeries = "";
     [ObservableProperty] private string _newExerciseReps = "";
     [ObservableProperty] private string _newExerciseWeight = "";
-    [ObservableProperty] private IBorderStroke _nameFrame;
-    [ObservableProperty] private IBorderStroke _serieFrame;
-    [ObservableProperty] private IBorderStroke _repsFrame;
-    [ObservableProperty] private IBorderStroke _weightFrame;
+    [ObservableProperty] private Brush? _nameFrame;
+    [ObservableProperty] private Brush? _serieFrame;
+    [ObservableProperty] private Brush? _repsFrame;
+    [ObservableProperty] private Brush? _weightFrame;
     [ObservableProperty] private bool _nameError;
     [ObservableProperty] private bool _serieError;
     [ObservableProperty] private bool _repsError;
@@ -140,28 +140,28 @@ public partial class TrainingPageViewModel : ObservableObject
 
         if (name.Length is 0 || name.Length > 40)
         {
-            NameFrame = (IBorderStroke)(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
+            NameFrame = new SolidColorBrush(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
             NameErrorText = "Podaj nazwę ćwiczenia (1-40 znaków)";
             NameError = true;
         }
 
         if (!seriesReady)
         {
-            SerieFrame = (IBorderStroke)(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
+            SerieFrame = new SolidColorBrush(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
             SerieErrorText = "Podaj liczbę serii";
             SerieError = true;
         }
 
         if (!repsReady)
         {
-            RepsFrame = (IBorderStroke)(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
+            RepsFrame = new SolidColorBrush(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
             RepsErrorText = "Podaj liczbę powtórzeń";
             RepsError = true;
         }
 
         if (!weightReady)
         {
-            WeightFrame = (IBorderStroke)(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
+            WeightFrame = new SolidColorBrush(Application.Current?.Resources["Danger"] as Color ?? Colors.Red);
             WeightErrorText = "Podaj ciężar";
             WeightError = true;
         }
@@ -185,6 +185,6 @@ public partial class TrainingPageViewModel : ObservableObject
     public void ClearErrors()
     {
         NameError = RepsError = SerieError = WeightError = false;
-        NameFrame = SerieFrame = RepsFrame = WeightFrame = (IBorderStroke)Colors.Transparent;
+        NameFrame = SerieFrame = RepsFrame = WeightFrame = Brush.Transparent;
     }
 }
