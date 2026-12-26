@@ -99,7 +99,7 @@ public partial class EditPage : ContentPage
         exercise.Reps = parsedReps;
         exercise.Weight = parsedWeight;
 
-        var index = _training.Exercises.IndexOf(exercise);
-        if (index >= 0) _training.Exercises[index] = exercise;
+        var index = _vm.Training.Exercises.IndexOf(exercise);
+        if (index >= 0) _vm.Training.Exercises[index] = exercise;
     }
 }
